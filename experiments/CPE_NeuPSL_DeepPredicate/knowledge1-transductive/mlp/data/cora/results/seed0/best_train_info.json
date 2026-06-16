@@ -1,0 +1,13 @@
+{
+  "best_epoch": 1,
+  "best_info": {
+    "epoch": 1,
+    "valid_acc": 0.7482327351821643,
+    "valid_f1": 0.3542538354253835,
+    "alpha_estimate": 0.670133003172309
+  },
+  "acc_on_test_set": 0.6070110701107011,
+  "f1_on_test_set": 0.5864077669902913,
+  "total_time_sec": 350.79,
+  "total_time_test": 21.34
+}

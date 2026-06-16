@@ -1,0 +1,108 @@
+{
+  "infer": {
+    "options": {
+      "admmreasoner.maxiterations": 5000
+    }
+  },
+  "options": {
+    "runtime.db.intids": true,
+    "runtime.log.level": "TRACE",
+    "runtime.learn": false,
+    "inference.normalizeWeights": false
+  },
+  "rules": [
+    "0.18380369: 1.0 * NEURAL(Paper, Label) + -1.0 * HASCAT(Paper, Label) = 0.0 ^2",
+    "0.40732744: LINK(Paper1, Paper2) & HASCAT(Paper1, '1') & SIMILARITYP(Paper1, Paper2, '1') >> HASCAT(Paper2, '1')",
+    "0.40886885: LINK(Paper1, Paper2) & SIMILARITYN(Paper1, Paper2, '1') & HASCAT(Paper1, '0') >> HASCAT(Paper2, '0')",
+    "1.0 * HASCAT(Paper, +Label) = 1.0 ."
+  ],
+  "predicates": {
+    "Neural/2": {
+      "type": "DeepPredicate",
+      "options": {
+        "model-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/model/neupsl-model.py::CitationModel",
+        "entity-data-map-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/entity-data-map-test.txt",
+        "entity-argument-indexes": "0",
+        "class-size": 2,
+        "load-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Neural/nesy-trained-pu",
+        "save-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Neural/nesy-trained-pu",
+        "simple-learning-rate": 0.0001,
+        "smoothed-learning-rate": 0.0001
+      },
+      "targets": {
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/category-target-test.txt"
+        ]
+      }
+    },
+    "Link/2": {
+      "observations": {
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/edges-test.txt"
+        ]
+      }
+    },
+    "Similarityp/3": {
+      "type": "DeepPredicate",
+      "options": {
+        "model-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/model/neupsl-model-Similarity.py::SimilarityModel",
+        "entity-data-map-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-entity-map-positive-test.txt",
+        "entity-argument-indexes": "0,1",
+        "class-size": 2,
+        "load-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Similarity-positive/initial-model-pu",
+        "save-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Similarity-positive/nesy-trained-pu",
+        "simple-learning-rate": 0.0001,
+        "smoothed-learning-rate": 0.0001
+      },
+      "targets": {
+        "learn": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-predicate-target-test.txt"
+        ],
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-predicate-target-test.txt"
+        ]
+      }
+    },
+    "Similarityn/3": {
+      "type": "DeepPredicate",
+      "options": {
+        "model-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/model/neupsl-model-Similarity.py::SimilarityModel",
+        "entity-data-map-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-entity-map-negative-test.txt",
+        "entity-argument-indexes": "0,1",
+        "class-size": 2,
+        "load-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Similarity-negative/initial-model-pu",
+        "save-path": "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/saved-networks-simple/Similarity-negative/nesy-trained-pu",
+        "simple-learning-rate": 0.0001,
+        "smoothed-learning-rate": 0.0001
+      },
+      "targets": {
+        "learn": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-predicate-target-test.txt"
+        ],
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/similarity-predicate-target-test.txt"
+        ]
+      }
+    },
+    "HasCat/2": {
+      "evaluations": [
+        {
+          "evaluator": "CategoricalEvaluator",
+          "options": {
+            "categoricalevaluator.categoryindexes": 1
+          }
+        }
+      ],
+      "targets": {
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/category-target-test.txt"
+        ]
+      },
+      "truth": {
+        "infer": [
+          "/home/vu/Model/Extended_AISTATS2026/Code_implementation/experiments/CPE_NeuPSL_DeepPredicate/knowledge1-new/mlp/data/cora/category-truth-test.txt"
+        ]
+      }
+    }
+  }
+}
